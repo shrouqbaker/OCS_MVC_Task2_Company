@@ -1,0 +1,41 @@
+﻿@model List<TaskEmployee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Tasks</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-warning">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Start Date</th>
+            <th>Due Date</th>
+            <th>Description</th>
+            <th>Importance</th>
+            <th>Employee</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.StartDate</td>
+                <td>@task.DueDate</td>
+                <td>@task.Description</td>
+                <td>@task.Importance</td>
+                <td>@task.Employee.Name</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

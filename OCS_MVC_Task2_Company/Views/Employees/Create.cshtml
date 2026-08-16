@@ -1,0 +1,109 @@
+﻿@model Employee
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Add Employee</h1>
+
+<hr />
+<div class="row">
+    
+        <form asp-action="Create" method="post">
+        <div class="row">
+            <div class="col-5">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col-5">
+                <label asp-for="BirthDate" class="control-label"></label>
+                <input type="date" asp-for="BirthDate" class="form-control" />
+                <span asp-validation-for="BirthDate" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-5">
+                <label asp-for="Phone" class="control-label"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="col-5">
+                <label asp-for="NationalId" class="control-label"></label>
+                <input asp-for="NationalId" class="form-control" />
+                <span asp-validation-for="NationalId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-5">
+                <label asp-for="Nationality" class="control-label"></label>
+                <input asp-for="Nationality" class="form-control" />
+                <span asp-validation-for="Nationality" class="text-danger"></span>
+            </div>
+            <div class="col-5">
+                <label asp-for="MaritalStatus" class="control-label"></label>
+                <input asp-for="MaritalStatus" class="form-control" />
+                <span asp-validation-for="MaritalStatus" class="text-danger"></span>
+            </div>
+        </div>
+
+         <div class="row">
+            <div class="col-5">
+                <label asp-for="PersonalPhoto" class="control-label"></label>
+                <input asp-for="PersonalPhoto" class="form-control" />
+                <span asp-validation-for="PersonalPhoto" class="text-danger"></span>
+            </div>
+            <div class="col-5">
+                <label asp-for="EntryDate" class="control-label"></label>
+                <input type="date" asp-for="EntryDate" class="form-control" />
+                <span asp-validation-for="EntryDate" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-5">
+                <label asp-for="DepartmentId" class="control-label"></label>
+
+                <select asp-for="DepartmentId" class="form-control">
+                    @foreach (var department in ViewBag.Departments)
+                    {
+                        <option value="@department.Id">
+                            @department.Name
+                        </option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-5">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="col-5">
+                <label asp-for="Password"></label>
+                <input asp-for="Password" type="password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+        </div>
+
+           
+        <div class="row">
+           
+                <input type="submit" value="Create" class="btn btn-warning col-5 my-3 mx-2" />
+           
+        </div>
+        </form>
+   
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
